@@ -284,7 +284,7 @@ public class InstallerTests
     }
 
     [Fact]
-    public void Filee_1_1_from_velopack_is_removed_but_its_engines_stay()
+    public void The_original_Filee_1_1_from_velopack_is_left_alone()
     {
         using var bench = new SetupBench();
         var root = VelopackInstall.Root(bench.Paths);
@@ -295,12 +295,13 @@ public class InstallerTests
         bench.Registry.SetString(Hive.CurrentUser, SetupNames.VelopackUninstallKey, "DisplayName", "Filee");
         Assert.True(VelopackInstall.Exists(bench.Paths));
 
+        // DS Filee is a different program: installing it never touches the original Filee.
         Assert.True(bench.Install().Succeeded);
-        Assert.False(File.Exists(Path.Combine(root, "Update.exe")));
-        Assert.False(Directory.Exists(Path.Combine(root, "current")));
-        Assert.False(Directory.Exists(Path.Combine(root, "packages")));
+        Assert.True(File.Exists(Path.Combine(root, "Update.exe")));
+        Assert.True(Directory.Exists(Path.Combine(root, "current")));
+        Assert.True(Directory.Exists(Path.Combine(root, "packages")));
         Assert.True(File.Exists(engine));
-        Assert.False(bench.Registry.KeyExists(Hive.CurrentUser, SetupNames.VelopackUninstallKey));
+        Assert.True(bench.Registry.KeyExists(Hive.CurrentUser, SetupNames.VelopackUninstallKey));
     }
 
     [Theory]

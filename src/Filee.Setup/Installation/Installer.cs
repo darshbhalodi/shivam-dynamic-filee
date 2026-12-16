@@ -52,7 +52,9 @@ public sealed class Installer(SetupContext context, SetupPayload payload)
             Log.Info("Payload checksum OK");
 
             var menuWasRegistered = !choices.Portable && System.ExplorerMenuSupported && System.IsExplorerMenuRegistered();
-            var velopack = !choices.Portable && VelopackInstall.Exists(Paths);
+            // DS Filee never shipped with Velopack: a Filee 1.1 in %LocalAppData%\Filee belongs to the original Filee and
+            // is left alone (removing it would delete another program).
+            var velopack = VelopackInstall.MigratesOldInstalls && !choices.Portable && VelopackInstall.Exists(Paths);
 
             progress?.Report(new SetupProgress(SetupStep.Closing, 0.08));
             CloseFilee(folder, choices.ForceClose, velopack);

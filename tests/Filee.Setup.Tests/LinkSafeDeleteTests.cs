@@ -111,7 +111,8 @@ public class LinkSafeDeleteTests
         var canary = bench.Temp.Write(@"admin-only\canary.txt", "keep");
         Junction(Path.Combine(root, @"current\j"), bench.Temp.Sub("admin-only"));
 
-        Assert.True(bench.Install().Succeeded);
+        // DS Filee's Setup no longer calls this (VelopackInstall.MigratesOldInstalls), but the code stays safe.
+        VelopackInstall.Remove(bench.Paths, bench.Registry, bench.System, bench.Log);
 
         Assert.False(Directory.Exists(Path.Combine(root, "current")));
         Assert.Equal("keep", File.ReadAllText(canary));

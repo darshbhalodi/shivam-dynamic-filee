@@ -88,6 +88,9 @@ public static class VelopackInstall
 {
     public static string Root(SetupPaths paths) => Path.Combine(paths.LocalAppData, "Filee");
 
+    /// <summary>False in DS Filee: the Velopack install found there is the original Filee's, not an older DS Filee.</summary>
+    public static bool MigratesOldInstalls => false;
+
     public static bool Exists(SetupPaths paths) =>
         File.Exists(Path.Combine(Root(paths), "Update.exe")) && Directory.Exists(Path.Combine(Root(paths), "current"));
 
